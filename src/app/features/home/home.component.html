@@ -1,0 +1,37 @@
+<div class="min-h-screen bg-gray-100 p-4">
+    <!-- Online Mode Button -->
+    <div class="flex justify-end mb-4">
+        <a 
+            routerLink="/online-mode" 
+            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+        >
+            Play Online
+        </a>
+    </div>
+
+    <div class="w-full max-w-6xl mx-auto flex gap-4">
+        <!-- Light iframe -->
+        <div class="w-1/2 h-[600px] bg-white rounded-lg shadow-lg overflow-hidden">
+            <iframe 
+                #chessIframe
+                [src]="lightIframeUrl"
+                class="w-full h-full border-0"
+                title="Light Frame"
+                (load)="onIframeLoad($event)"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            ></iframe>
+        </div>
+
+        <!-- Dark iframe -->
+        <div class="w-1/2 h-[600px] bg-white rounded-lg shadow-lg overflow-hidden">
+            <iframe 
+                #chessIframe
+                [src]="darkIframeUrl" 
+                class="w-full h-full border-0"
+                title="Dark Frame"
+                (load)="onIframeLoad($event)"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            ></iframe>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="min-h-screen flex flex-col items-center justify-center p-4">
+    <!-- Game Code Display -->
+    <div *ngIf="gameCode" class="mb-8 flex items-center gap-2">
+        <span class="text-xl font-semibold">Game Code: {{ gameCode }}</span>
+        <button (click)="copyGameCode()" class="p-2 hover:bg-gray-200 rounded relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" />
+                <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z" />
+            </svg>
+            <span *ngIf="showCopied" class="absolute bg-gray-800 text-white text-sm px-2 py-1 rounded -translate-y-full -translate-x-1/2 left-1/2 -top-1">
+                Copied!
+            </span>
+        </button>
+    </div>
+
+    <!-- Game Board -->
+    <div *ngIf="!!gameCode" class="mb-8">
+        <ngx-chess-board
+            #board
+            [size]="boardSize"
+            [lightTileColor]="'#f0d9b5'"
+            [darkTileColor]="'#b58863'"
+            [showLegalMoves]="true"
+            [lightDisabled]="!isHost"
+            [darkDisabled]="isHost"
+            (moveChange)="onMoveChange($event)"
+        ></ngx-chess-board>
+    </div>
+
+    <!-- Game Creation/Joining UI -->
+    <div *ngIf="!gameCode" class="flex flex-col gap-4">
+        <button
+            (click)="createNewGame()"
+            class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+        >
+            Create New Game
+        </button>
+
+        <div class="flex gap-2">
+            <input
+                type="text"
+                placeholder="Enter game code"
+                class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                #gameCodeInput
+            />
+            <button
+                (click)="joinGame(gameCodeInput.value)"
+                class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+            >
+                Join Game
+            </button>
+        </div>
+    </div>
+</div> 
