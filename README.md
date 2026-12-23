@@ -37,12 +37,12 @@ The online part is in `src/app/core/services/online-game.service.ts`.
 Built in 2025 with Angular 16. Needs Node.js 20.
 
 ```bash
-npm install --force
+npm install
 cp src/environments/firebase.config.example.ts src/environments/firebase.config.ts
 npm start
 ```
 
-Then open http://localhost:4200. `--force` is needed because the Firebase package expects a newer Angular.
+Then open http://localhost:4200.
 
 Chess on one screen works with the example file as it is. Online games need a Firebase project of your own.
 
